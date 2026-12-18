@@ -7,3 +7,7 @@ Inspiron migration: test PXE boot with Andrew home, verify SSH/Tailscale/mining,
 BIOS: enable NIC/PXE boot, F12 one-time boot -> NIC/IP4 (legacy) or UEFI PXE. Remove extra USBs that confuse Dell boot order.
 
 Note: MAC/IP values are placeholders in the public repo; deployed values live only on the NUC.
+
+## v1.0.3 — PXE-E78 fix
+
+Realtek PXE ROM failed boot-server discovery (PXE-E78) when dnsmasq advertised pxe-service entries. Removed pxe-service; proxy-DHCP dhcp-boot/next-server now sends ROM straight to TFTP undionly.kpxe, then iPXE fetches boot.ipxe over HTTP.
