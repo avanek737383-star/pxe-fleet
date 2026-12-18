@@ -1,0 +1,9 @@
+# Andrew PXE Fleet (NUC NUC_LAN_IP)
+Proxy-DHCP only: router ROUTER_IP stays DHCP server. dnsmasq adds PXE info, TFTP iPXE, HTTP :18080 LAN-only.
+Hosts by MAC: OptiPlex 9020 DAN_PC_MAC -> dan-pc overlay; Inspiron 3668 INSPIRON_MAC -> inspiron-3668 overlay.
+Alpine 3.25.1 diskless, apkovl overlays on NUC, provision installs SSH/Tailscale/Docker (+xmrig Inspiron, +Jellyfin media mount Dan).
+State note: diskless RAM root; Tailscale/Docker state resets on reboot until SSD/persistent volume. Re-login Tailscale after PXE boot if needed.
+Inspiron migration: test PXE boot with Andrew home, verify SSH/Tailscale/mining, run a week, then retire SanDisk USB as labeled fallback (do not wipe). Desktop/XFCE not in PXE image v1; headless fleet node first.
+BIOS: enable NIC/PXE boot, F12 one-time boot -> NIC/IP4 (legacy) or UEFI PXE. Remove extra USBs that confuse Dell boot order.
+
+Note: MAC/IP values are placeholders in the public repo; deployed values live only on the NUC.

@@ -1,0 +1,24 @@
+#!ipxe
+dhcp
+
+iseq ${mac} INSPIRON_MAC && set def inspiron ||
+isset ${def} || set def netboot
+menu Andrew PXE - NUC NUC_LAN_IP - ${mac}
+item dan Alpine diskless - Dan PC OptiPlex 9020
+item inspiron Alpine diskless - Inspiron 3668
+item netboot netboot.xyz rescue
+item shell iPXE shell
+choose --default ${def} --timeout 8000 target || goto ${def}
+goto ${target}
+:dan
+kernel http://NUC_LAN_IP:18080/alpine/boot/vmlinuz-lts modules=loop,squashfs,sd-mod,usb-storage modloop=http://NUC_LAN_IP:18080/alpine/boot/modloop-lts alpine_repo=http://dl-cdn.alpinelinux.org/alpine/v3.25/main apkovl=http://NUC_LAN_IP:18080/dan-pc.apkovl.tar.gz hostname=dan-pc
+initrd http://NUC_LAN_IP:18080/alpine/boot/initramfs-lts
+boot
+:inspiron
+kernel http://NUC_LAN_IP:18080/alpine/boot/vmlinuz-lts modules=loop,squashfs,sd-mod,usb-storage modloop=http://NUC_LAN_IP:18080/alpine/boot/modloop-lts alpine_repo=http://dl-cdn.alpinelinux.org/alpine/v3.25/main apkovl=http://NUC_LAN_IP:18080/inspiron-3668.apkovl.tar.gz hostname=inspiron-3668
+initrd http://NUC_LAN_IP:18080/alpine/boot/initramfs-lts
+boot
+:netboot
+iseq ${platform} efi && chain http://NUC_LAN_IP:18080/tftp/netboot.xyz.efi || chain http://NUC_LAN_IP:18080/tftp/netboot.xyz.kpxe
+:shell
+shell
