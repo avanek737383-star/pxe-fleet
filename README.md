@@ -11,3 +11,6 @@ Note: MAC/IP values are placeholders in the public repo; deployed values live on
 ## v1.0.3 — PXE-E78 fix
 
 Realtek PXE ROM failed boot-server discovery (PXE-E78) when dnsmasq advertised pxe-service entries. Removed pxe-service; proxy-DHCP dhcp-boot/next-server now sends ROM straight to TFTP undionly.kpxe, then iPXE fetches boot.ipxe over HTTP.
+
+## v1.0.6 — iPXE Nothing to boot fix
+iPXE loaded via TFTP and configured net0, but ignored the proxy-DHCP bootfile (Nothing to boot: No such file or directory; no HTTP fetch of boot.ipxe). Fix: undionly.kpxe rebuilt with embedded script (embed.ipxe: dhcp + chain http://NUC:18080/boot.ipxe), plus dhcp-option-force 67 bootfile-name for iPXE-tagged clients. Stock undionly backed up on NUC.
